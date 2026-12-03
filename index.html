@@ -3,223 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>HCCD ComLab Evaluation Portal</title>
 
-    <link rel="icon"
-      type="image/png"
-      href="./hccd-logo.png?v=2">
+    <link rel="icon" type="image/png" href="./hccd-logo.png">
 
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #f4f7fb, #e9eef5);
+            background: #f1f5f9;
+            color: #263238;
             min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #222;
+            flex-direction: column;
         }
 
-        .container {
-            width: 92%;
-            max-width: 850px;
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
-            overflow: hidden;
-        }
-
-        /* HEADER */
-        .header {
-            background: linear-gradient(135deg, #123c69, #0b5fa5);
+        header {
+            background: linear-gradient(135deg, #063b75, #0878bd);
             color: white;
             text-align: center;
-            padding: 38px 25px;
+            padding: 35px 20px;
         }
 
-      /* SCHOOL LOGO */
-         .school-logo {
+        .school-logo {
             width: 100px;
             height: 100px;
             object-fit: contain;
             display: block;
             margin: 0 auto 18px;
         }
-        .school {
-            font-size: 15px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            opacity: 0.9;
-            margin-bottom: 10px;
-        }
 
-        .header h1 {
-            font-size: 34px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            font-size: 16px;
-            opacity: 0.9;
-        }
-
-        /* CONTENT */
-        .content {
-            padding: 40px;
-            text-align: center;
-        }
-
-        .status {
-            display: inline-block;
-            background: #e8f7ee;
-            color: #198754;
-            padding: 8px 18px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 22px;
-        }
-
-        .event-label {
-            font-size: 14px;
-            color: #777;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 8px;
-        }
-
-        .event-title {
+        header h1 {
             font-size: 30px;
-            color: #123c69;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
         }
 
-        .event-description {
-            max-width: 620px;
-            margin: auto;
-            color: #666;
-            line-height: 1.6;
-            font-size: 16px;
+        header p {
+            font-size: 15px;
+            opacity: 0.95;
         }
 
-        /* BUTTON */
-        .evaluate-button {
-            display: inline-block;
-            margin-top: 32px;
-            padding: 18px 42px;
-            background: #ff8c00;
-            color: white;
-            text-decoration: none;
-            font-size: 20px;
-            font-weight: bold;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(255, 140, 0, 0.30);
-            transition: all 0.2s ease;
+        main {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
         }
 
-        .evaluate-button:hover {
-            background: #e67d00;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.40);
+        .welcome-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
-        /* INSTRUCTIONS */
-        .instructions {
-            margin-top: 40px;
-            padding: 25px;
-            background: #f6f8fa;
-            border-radius: 15px;
-            text-align: left;
-        }
-
-        .instructions h3 {
-            color: #123c69;
+        .welcome-card h2 {
+            color: #064b85;
+            font-size: 24px;
             margin-bottom: 15px;
         }
 
-        .instructions ol {
-            padding-left: 22px;
+        .event-description {
+            font-size: 15px;
+            line-height: 1.7;
             color: #555;
-            line-height: 1.8;
+            margin-bottom: 25px;
         }
 
-        /* QR */
+        .evaluation-options {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .evaluate-button {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            padding: 18px 20px;
+            background: #ff8c00;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: 0.2s ease;
+        }
+
+        .evaluate-button:hover {
+            background: #e67800;
+            transform: translateY(-2px);
+        }
+
         .qr-section {
-            margin-top: 35px;
-            padding-top: 30px;
-            border-top: 1px solid #e5e5e5;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
         }
 
-        .qr-section h3 {
-            color: #123c69;
+        .qr-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px 15px;
+            text-align: center;
+        }
+
+        .qr-card h3 {
+            color: #064b85;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .qr-code {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 170px;
+        }
+
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .qr-caption {
+            color: #666;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .instructions {
+            margin-top: 30px;
+            background: #eaf4ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .instructions h3 {
+            color: #064b85;
             margin-bottom: 8px;
         }
 
-        .qr-section p {
-            color: #777;
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        #qrcode {
-            display: flex;
-            justify-content: center;
-        }
-
-        #qrcode img {
-            padding: 10px;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-        }
-
-        /* FOOTER */
-        .footer {
-            background: #f4f6f8;
+        footer {
+            background: #063b75;
+            color: white;
             text-align: center;
-            padding: 18px;
-            color: #777;
+            padding: 18px 15px;
             font-size: 13px;
         }
 
-        .footer strong {
-            color: #123c69;
-        }
-
-        /* RESPONSIVE */
         @media (max-width: 600px) {
-
-            .container {
-                width: 95%;
-                border-radius: 18px;
+            header h1 {
+                font-size: 23px;
             }
 
-            .header {
-                padding: 30px 20px;
+            .qr-section {
+                grid-template-columns: 1fr;
             }
 
-            .header h1 {
-                font-size: 27px;
-            }
-
-            .content {
-                padding: 30px 20px;
-            }
-
-            .event-title {
-                font-size: 24px;
-            }
-
-            .evaluate-button {
-                width: 100%;
-                font-size: 18px;
+            .welcome-card {
+                padding: 28px 18px;
             }
         }
     </style>
@@ -227,172 +187,109 @@
 
 <body>
 
-<div class="container">
-
-    <!-- HEADER -->
-    <div class="header">
-
-          <!-- SCHOOL LOGO -->
-    <img
-        src="./hccd-logo.png"
-        alt="Holy Child College of Davao "
-        class="school-logo"
-    >
+    <header>
+        <img src="./hccd-logo.png"
+             alt="Holy Child College of Davao"
+             class="school-logo">
 
         <h1>COMLAB EVALUATION PORTAL</h1>
+        <p>Computer Laboratory • Computer Center Department</p>
+    </header>
 
-        <div class="subtitle">
-            Computer Laboratory • Computer Center Department
-        </div>
+    <main>
+        <section class="welcome-card">
 
-    </div>
+            <h2>Jacinto Campus</h2>
 
-
-    <!-- MAIN CONTENT -->
-    <div class="content">
-
-        <div class="status">
-            ● EVALUATION OPEN
-        </div>
-
-        <div class="event-label">
-            Current Event
-        </div>
-
-        <h2 class="event-title" id="eventTitle">
-            Current Evaluation
-        </h2>
-
-        <p class="event-description" id="eventDescription">
-            Thank you for participating in the activity.
-            Please take a few minutes to complete the evaluation
-            and share your feedback.
-        </p>
-
-
-        <!-- EVALUATION BUTTON -->
-
-        <a
-            id="evaluationButton"
-            class="evaluate-button"
-            href="https://forms.google.com/"
-            target="_blank"
-        >
-            📝 EVALUATE NOW
-        </a>
-
-
-        <!-- INSTRUCTIONS -->
-
-        <div class="instructions">
-
-            <h3>📌 Instructions</h3>
-
-            <ol>
-                <li>Click the <strong>Evaluate Now</strong> button.</li>
-                <li>Complete all required questions.</li>
-                <li>Review your answers.</li>
-                <li>Click <strong>Submit</strong>.</li>
-            </ol>
-
-        </div>
-
-
-        <!-- QR CODE -->
-
-        <div class="qr-section">
-
-            <h3>📱 Prefer Using Your Phone?</h3>
-
-            <p>
-                Scan the QR code below to open the evaluation form.
+            <p class="event-description">
+                Student Evaluation of Teaching Performance,
+                Instructional Competence, and Professional Practices.
+                <br><br>
+                Thank you for participating in the activity.
+                Please select the appropriate evaluation form
+                and share your feedback.
             </p>
 
-            <div id="qrcode"></div>
+            <div class="evaluation-options">
 
-        </div>
+                <a class="evaluate-button"
+                   href="https://forms.gle/fGnHWLgPvdsGfeXL8"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    MIDDLE GRADE EVALUATION
+                </a>
 
-    </div>
+                <a class="evaluate-button"
+                   href="https://forms.gle/BhKJMc4MDJCU8Vbv5"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    JUNIOR HIGH SCHOOL EVALUATION
+                </a>
 
+            </div>
 
-    <!-- FOOTER -->
+            <div class="qr-section">
 
-    <div class="footer">
+                <div class="qr-card">
+                    <h3>Middle Grade</h3>
+                    <div id="qrcode-middle" class="qr-code"></div>
+                    <p class="qr-caption">
+                        Scan to open the Middle Grade Evaluation Form
+                    </p>
+                </div>
 
-        <strong>Computer Center Department</strong><br>
+                <div class="qr-card">
+                    <h3>Junior High School</h3>
+                    <div id="qrcode-jhs" class="qr-code"></div>
+                    <p class="qr-caption">
+                        Scan to open the Junior High School Evaluation Form
+                    </p>
+                </div>
 
-        Holy Child College of Davao
+            </div>
 
-        <br><br>
+            <div class="instructions">
+                <h3>Instructions:</h3>
+                1. Select the appropriate evaluation form.<br>
+                2. Read each question carefully.<br>
+                3. Answer all required questions honestly.<br>
+                4. Review your answers before submitting.
+            </div>
 
-        Please answer the evaluation honestly and responsibly.
+        </section>
+    </main>
 
-    </div>
+    <footer>
+        © 2026 Holy Child College of Davao | Computer Center Department
+    </footer>
 
-</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+    <script>
+        const middleGradeLink =
+            "https://forms.gle/fGnHWLgPvdsGfeXL8";
 
-<!-- QR CODE LIBRARY -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        const juniorHighLink =
+            "https://forms.gle/BhKJMc4MDJCU8Vbv5";
 
-
-<script>
-
-    /*
-    =====================================================
-    EVALUATION SETTINGS
-    =====================================================
-
-    CHANGE ONLY THESE THREE ITEMS WHEN THERE IS A NEW EVENT.
-    =====================================================
-    */
-
-    const eventTitle = "Jacinto Campus - Student Evaluation of Teaching Performance, Instructional Competence, and Professional Practices ";
-
-    const eventDescription =
-        "Thank you for participating in the activity. Please take a few minutes to complete the evaluation and share your feedback.";
-
-    const evaluationLink =
-        "https://tinyurl.com/S-T-Evaluation";
-
-
-    /*
-    =====================================================
-    DO NOT EDIT BELOW THIS LINE
-    =====================================================
-    */
-
-
-    // Update event title
-    document.getElementById("eventTitle").textContent = eventTitle;
-
-
-    // Update description
-    document.getElementById("eventDescription").textContent =
-        eventDescription;
-
-
-    // Update evaluation button
-    const evaluationButton =
-        document.getElementById("evaluationButton");
-
-    evaluationButton.href = evaluationLink;
-
-
-    // Generate QR Code
-    new QRCode(
-        document.getElementById("qrcode"),
-        {
-            text: evaluationLink,
-            width: 180,
-            height: 180,
-            colorDark: "#123c69",
+        new QRCode(document.getElementById("qrcode-middle"), {
+            text: middleGradeLink,
+            width: 160,
+            height: 160,
+            colorDark: "#063b75",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.H
-        }
-    );
+        });
 
-</script>
+        new QRCode(document.getElementById("qrcode-jhs"), {
+            text: juniorHighLink,
+            width: 160,
+            height: 160,
+            colorDark: "#063b75",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
 
 </body>
 </html>
